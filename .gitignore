@@ -1,0 +1,9 @@
+node_modules/
+client/node_modules/
+client/dist/
+.data/
+*.log
+*.png
+*.pdf
+t.js
+c.js
