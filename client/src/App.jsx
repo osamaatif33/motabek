@@ -198,6 +198,7 @@ function Dashboard({ onGo }) {
         <Kpi title="متأخر أكتر من ٧ أيام" value={`${money(k.late.amount)} ج.م`} sub={`${k.late.count} شحنة`} tone="slate" />
         <Kpi title="إجمالي المحصّل" value={`${money(k.collected)} ج.م`} sub={`من ${k.lines} سطر في الكشوف`} />
         <Kpi title="فروقات أسعار الشحن" value={`${money(k.feeHigh.amount)} ج.م`} sub={`${k.feeHigh.count} شحنة أعلى من سعرك المتفق`} tone="amber" />
+        <Kpi title="شحنات في الكشف مش عندنا" value={`${money(k.unknown.amount)} ج.م`} sub={`${k.unknown.count} سطر مش مربوط بأوردر`} tone="violet" />
       </div>
 
       <div className="grid2">
@@ -376,7 +377,11 @@ function OrdersCard({ onDone }) {
     <section className="card">
       <div className="card-head"><h2>١) تصدير أوردرات المتجر</h2></div>
       <p className="muted small">من شوبيفاي أو ووكومرس أو أي منصة: الأوردر، الإجمالي، طريقة الدفع، ورقم التتبع لو موجود.</p>
-      <input type="file" accept=".csv,.xlsx,.xls" onChange={onFile} />
+      <label className="file-drop">
+        <input type="file" accept=".csv,.xlsx,.xls" onChange={onFile} hidden />
+        <span className="btn outline sm">اختار ملف CSV أو Excel</span>
+        <span className="muted small">{file ? file.name : 'مفيش ملف مختار'}</span>
+      </label>
       {busy && <div className="muted small">بقرأ الملف…</div>}
       {error && <div className="error">{error}</div>}
       {result && (
@@ -444,7 +449,11 @@ function StatementCard({ onDone }) {
     <section className="card">
       <div className="card-head"><h2>٢) كشف شركة الشحن</h2></div>
       <p className="muted small">نزّل كشف التحصيل من لوحة شركة الشحن (Excel أو CSV). لو الأعمدة مختلفة، اربطها بنفسك في الخطوة اللي بعد الرفع.</p>
-      <input type="file" accept=".csv,.xlsx,.xls" onChange={onFile} />
+      <label className="file-drop">
+        <input type="file" accept=".csv,.xlsx,.xls" onChange={onFile} hidden />
+        <span className="btn outline sm">اختار ملف الكشف</span>
+        <span className="muted small">{file ? file.name : 'مفيش ملف مختار'}</span>
+      </label>
       {busy && <div className="muted small">بقرأ الملف…</div>}
       {error && <div className="error">{error}</div>}
       {result && (
